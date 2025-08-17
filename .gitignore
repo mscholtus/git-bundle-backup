@@ -1,0 +1,4 @@
+backups/
+config.yml
+git-bundle-backup
+.DS_Store

@@ -1,0 +1,23 @@
+# The root directory for all backups. Subdirectories will be created for each provider.
+output_dir: "./backups"
+
+# Number of concurrent backup jobs to run.
+workers: 4
+
+# A list of repository sources to back up from.
+# SECRETS (tokens, passwords) are loaded from environment variables using ${VAR_NAME}.
+sources:
+  - type: github
+    # Personal Access Token with 'repo' scope.
+    token: "${GITHUB_PAT}"
+    # Optional: Set to true to include forks. Defaults to false.
+    # include_forks: false
+    
+  - type: git
+    # For specifying individual, plain Git repositories
+    repositories:
+      - url: "https://github.com/torvalds/linux.git"
+      - url: "https://codeberg.org/forgejo/forgejo.git"
+      # You can provide a token for private repos on a case-by-case basis
+      - url: "https://some.server/private/repo.git"
+        token: "${SOME_REPO_PAT}"
